@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>Welcome, {{ session.teacher_name }}!</h2>
+        <p style="color: #666;">Manage students, subjects, and grades from this dashboard</p>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="performance-summary">
+        <div class="summary-card">
+            <div class="card-icon">👥</div>
+            <div class="card-content">
+                <h3>{{ total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="card-icon">📚</div>
+            <div class="card-content">
+                <h3>{{ total_subjects }}</h3>
+                <p>Total Subjects</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <a href="{{ url_for('add_student') }}" class="action-btn">
+            <span class="action-icon">➕</span>
+            <span>Add New Student</span>
+        </a>
+        <a href="{{ url_for('manage_subjects') }}" class="action-btn">
+            <span class="action-icon">📖</span>
+            <span>Manage Subjects</span>
+        </a>
+    </div>
+    
+    <!-- Students List -->
+    <div class="students-section">
+        <h3>All Students</h3>
+        
+        {% if students %}
+        <div class="table-responsive">
+            <table class="students-table">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><strong>{{ student[2] }}</strong></td>
+                        <td>{{ student[1] }}</td>
+                        <td>{{ student[4] }}</td>
+                        <td>{{ student[5] if student[5] else 'N/A' }}</td>
+                        <td>
+                            <a href="{{ url_for('add_grades', student_id=student[0]) }}" class="btn btn-small btn-primary" title="Add/Edit Grades">
+                                ✏️ Grades
+                            </a>
+                            <a href="{{ url_for('view_grades', student_id=student[0]) }}" class="btn btn-small btn-secondary" title="View Report">
+                                📊 View
+                            </a>
+                            <a href="{{ url_for('delete_student', student_id=student[0]) }}" 
+                               class="btn btn-small btn-danger" 
+                               onclick="return confirm('Are you sure you want to delete this student? All grades will be removed.')"
+                               title="Delete Student">
+                                🗑️
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="no-data">
+            <div class="no-data-icon">👥</div>
+            <p>No students found.</p>
+            <p class="text-muted">Click "Add New Student" to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: white;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #667eea;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.action-icon {
+    font-size: 1.8rem;
+}
+</style>
+{% endblock %}

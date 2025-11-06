@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}View Grades{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h2>Student Performance Report</h2>
+        <div class="student-details">
+            <p><strong>Name:</strong> {{ student[0] }}</p>
+            <p><strong>Roll Number:</strong> {{ student[1] }}</p>
+            <p><strong>Email:</strong> {{ student[2] }}</p>
+        </div>
+    </div>
+    
+    <!-- Performance Summary -->
+    <div class="performance-summary">
+        <div class="summary-card">
+            <div class="card-icon">📚</div>
+            <div class="card-content">
+                <h3>{{ total_subjects }}</h3>
+                <p>Total Subjects</p>
+            </div>
+        </div>
+        
+        <div class="summary-card">
+            <div class="card-icon">📊</div>
+            <div class="card-content">
+                <h3>{{ avg_marks }}%</h3>
+                <p>Average Marks</p>
+            </div>
+        </div>
+        
+        <div class="summary-card success">
+            <div class="card-icon">✅</div>
+            <div class="card-content">
+                <h3>{{ passed_subjects }}</h3>
+                <p>Passed Subjects</p>
+            </div>
+        </div>
+        
+        <div class="summary-card {% if failed_subjects > 0 %}danger{% endif %}">
+            <div class="card-icon">❌</div>
+            <div class="card-content">
+                <h3>{{ failed_subjects }}</h3>
+                <p>Failed Subjects</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Grades Table -->
+    <div class="grades-section">
+        <h3>Subject-wise Performance</h3>
+        
+        {% if grades %}
+        <div class="table-responsive">
+            <table class="grades-table">
+                <thead>
+                    <tr>
+                        <th>Subject Name</th>
+                        <th>Subject Code</th>
+                        <th>Credits</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for grade in grades %}
+                    <tr class="{% if grade[4] == 'Fail' %}row-fail{% endif %}">
+                        <td><strong>{{ grade[0] }}</strong></td>
+                        <td>{{ grade[1] }}</td>
+                        <td>{{ grade[6] }}</td>
+                        <td>
+                            <span class="marks-display">{{ grade[2] }}/100</span>
+                        </td>
+                        <td>
+                            <span class="grade-badge grade-{{ grade[3].replace('+', '-plus') }}">
+                                {{ grade[3] }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge status-{{ grade[4].lower() }}">
+                                {{ grade[4] }}
+                            </span>
+                        </td>
+                        <td>{{ grade[5] if grade[5] else 'N/A' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Performance Analysis -->
+        <div class="performance-analysis">
+            <h4>📈 Performance Analysis</h4>
+            <div class="analysis-grid">
+                <div class="analysis-item">
+                    <strong>Highest Score:</strong>
+                    {% set max_marks = grades|map(attribute=2)|max %}
+                    {{ max_marks }}%
+                </div>
+                <div class="analysis-item">
+                    <strong>Lowest Score:</strong>
+                    {% set min_marks = grades|map(attribute=2)|min %}
+                    {{ min_marks }}%
+                </div>
+                <div class="analysis-item">
+                    <strong>Pass Rate:</strong>
+                    {% if total_subjects > 0 %}
+                        {{ ((passed_subjects / total_subjects) * 100)|round(1) }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </div>
+                <div class="analysis-item">
+                    <strong>Overall Status:</strong>
+                    {% if failed_subjects > 0 %}
+                        <span style="color: #e74c3c; font-weight: 700;">Failed ({{ failed_subjects }} subject{{ 's' if failed_subjects > 1 else '' }})</span>
+                    {% elif avg_marks >= 60 %}
+                        <span style="color: #27ae60; font-weight: 700;">Passed with Distinction</span>
+                    {% else %}
+                        <span style="color: #f39c12; font-weight: 700;">Passed</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <div class="no-data">
+            <div class="no-data-icon">📋</div>
+            <p>No grades available for this student yet.</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Action Buttons -->
+    <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+        <a href="{{ url_for('add_grades', student_id=student_id) }}" class="btn btn-primary">Add/Edit Grades</a>
+    </div>
+</div>
+
+<style>
+.student-details {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.student-details p {
+    margin: 0.5rem 0;
+    color: #666;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Login{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Student Login</h2>
+    
+    <div style="background: #e3f2fd; padding: 1rem; border-radius: 5px; margin-bottom: 1.5rem; border-left: 4px solid #2196f3;">
+        <strong>ℹ️ For Students:</strong>
+        <p style="margin-top: 0.5rem; color: #666; font-size: 0.95rem;">
+            Your teacher has created your account. Use the credentials provided by your teacher to login.
+        </p>
+    </div>
+    
+    <form method="POST" action="{{ url_for('student_login') }}">
+        <div class="form-group">
+            <label for="roll_no">Roll Number</label>
+            <input type="text" id="roll_no" name="roll_no" required placeholder="Enter roll number given by teacher">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter password given by teacher">
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #e0e0e0;">
+        <p style="color: #666; font-size: 0.95rem;">
+            Don't have credentials? Contact your teacher.
+        </p>
+        <a href="{{ url_for('index') }}" style="color: #667eea; font-weight: 600;">← Back to Home</a>
+    </div>
+</div>
+{% endblock %}

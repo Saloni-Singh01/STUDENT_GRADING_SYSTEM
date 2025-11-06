@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Student{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <h2>Add New Student</h2>
+    
+    <div style="background: #fff3cd; padding: 1rem; border-radius: 5px; margin-bottom: 1.5rem; border-left: 4px solid #ffc107;">
+        <strong>⚠️ Important:</strong>
+        <p style="margin-top: 0.5rem; color: #666; font-size: 0.95rem;">
+            You are creating login credentials for the student. Make sure to:
+        </p>
+        <ul style="margin-top: 0.5rem; color: #666; font-size: 0.95rem;">
+            <li>Create a secure password (minimum 6 characters)</li>
+            <li>Note down the password before submitting</li>
+            <li>Share the Roll Number and Password with the student</li>
+        </ul>
+    </div>
+    
+    <form method="POST" action="{{ url_for('add_student') }}">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required 
+                   placeholder="Enter student's full name"
+                   minlength="3">
+        </div>
+        
+        <div class="form-group">
+            <label for="roll_no">Roll Number *</label>
+            <input type="text" id="roll_no" name="roll_no" required 
+                   placeholder="e.g., STU001, 2024001"
+                   pattern="[A-Za-z0-9]+"
+                   title="Only letters and numbers allowed">
+            <small style="color: #666;">This will be the student's username for login</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required 
+                   placeholder="student@example.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone" name="phone" 
+                   placeholder="1234567890"
+                   pattern="[0-9]{10}"
+                   title="10 digit phone number">
+        </div>
+        
+        <div style="background: #e8f5e9; padding: 1rem; border-radius: 5px; margin: 1.5rem 0; border-left: 4px solid #4caf50;">
+            <strong style="color: #2e7d32;">🔐 Set Login Password</strong>
+            <p style="margin-top: 0.5rem; color: #666; font-size: 0.95rem;">
+                Create a password that the student will use to login
+            </p>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Student Password *</label>
+            <input type="text" id="password" name="password" required 
+                   placeholder="Create password for student"
+                   minlength="6">
+            <small style="color: #666;">Minimum 6 characters. The student will use this to login.</small>
+        </div>
+        
+        <div style="background: #fff3cd; padding: 0.75rem; border-radius: 5px; margin: 1rem 0; font-size: 0.9rem;">
+            <strong>💡 Tip:</strong> Use simple passwords like "student123", "welcome2024", or the student's DOB
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                ✅ Add Student
+            </button>
+            <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary" style="flex: 1; text-align: center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background: #f5f5f5; border-radius: 5px;">
+        <strong>📋 After Adding Student:</strong>
+        <ol style="margin-top: 0.5rem; color: #666; font-size: 0.95rem;">
+            <li>The system will show the login credentials</li>
+            <li>Write down or screenshot the credentials</li>
+            <li>Share with the student:
+                <ul style="margin-top: 0.25rem;">
+                    <li>Roll Number (their username)</li>
+                    <li>Password (what you set above)</li>
+                </ul>
+            </li>
+            <li>Student can login at the Student Portal</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

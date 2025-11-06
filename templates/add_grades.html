@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Grades{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Add/Update Grades</h2>
+    <p style="text-align: center; color: #667eea; margin-bottom: 1.5rem;">
+        <strong>Student:</strong> {{ student[1] }} ({{ student[2] }})
+    </p>
+    
+    <form method="POST" action="{{ url_for('add_grades', student_id=student[0]) }}">
+        <div class="form-group">
+            <label for="subject_id">Subject</label>
+            <select id="subject_id" name="subject_id" required>
+                <option value="">-- Select Subject --</option>
+                {% for subject in subjects %}
+                <option value="{{ subject[0] }}">{{ subject[1] }} ({{ subject[2] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="marks">Marks (0-100)</label>
+            <input type="number" id="marks" name="marks" min="0" max="100" required placeholder="Enter marks out of 100">
+            <small style="color: #666; font-size: 0.85rem;">Grade will be calculated automatically</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="remarks">Remarks (Optional)</label>
+            <textarea id="remarks" name="remarks" rows="3" placeholder="Add any comments or feedback"></textarea>
+        </div>
+        
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-primary">Submit Grades</button>
+            <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+    
+    <div style="margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 5px;">
+        <h4 style="margin-bottom: 0.5rem;">Grading Scale:</h4>
+        <ul style="list-style: none; padding: 0;">
+            <li>90-100: A+</li>
+            <li>80-89: A</li>
+            <li>70-79: B+</li>
+            <li>60-69: B</li>
+            <li>50-59: C</li>
+            <li>Below 50: F</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Subjects{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Manage Subjects</h2>
+    
+    <!-- Add Subject Form -->
+    <div class="form-section">
+        <h3>Add New Subject</h3>
+        <form method="POST" action="{{ url_for('manage_subjects') }}" class="inline-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="subject_name">Subject Name</label>
+                    <input type="text" id="subject_name" name="subject_name" required placeholder="e.g., Database Management Systems">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject_code">Subject Code</label>
+                    <input type="text" id="subject_code" name="subject_code" required placeholder="e.g., DBMS101">
+                </div>
+                
+                <div class="form-group">
+                    <label for="credits">Credits</label>
+                    <input type="number" id="credits" name="credits" min="1" max="6" value="3" required>
+                </div>
+                
+                <div class="form-group">
+                    <label style="opacity: 0;">Action</label>
+                    <button type="submit" class="btn btn-primary">Add Subject</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Subjects List -->
+    <div class="subjects-section">
+        <h3>All Subjects</h3>
+        
+        {% if subjects %}
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Subject ID</th>
+                    <th>Subject Name</th>
+                    <th>Subject Code</th>
+                    <th>Credits</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr>
+                    <td>{{ subject[0] }}</td>
+                    <td><strong>{{ subject[1] }}</strong></td>
+                    <td>{{ subject[2] }}</td>
+                    <td>{{ subject[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-data">No subjects available.</p>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 2rem;">
+        <a href="{{ url_for('teacher_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<style>
+.form-section {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.form-section h3 {
+    color: #667eea;
+    margin-bottom: 1.5rem;
+}
+
+.inline-form .form-row {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr 1fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+@media (max-width: 768px) {
+    .inline-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
